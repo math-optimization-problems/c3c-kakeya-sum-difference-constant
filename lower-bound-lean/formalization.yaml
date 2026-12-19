@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Certified Lower Bound for the 4-Slope Kakeya-Type Sum-Difference Constant (C_3c >= 1.674894211307116230216890805426777323506003416731903160369684874963856306055094114)"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization using only the three
+    standard Lean axioms (propext, Quot.sound, Classical.choice), proving the
+    81-decimal-digit lower bound C_3c >= 1674894211307116230216890805426777323506003416731903160369684874963856306055094114 / 10^81
+    (1.674894211307116230216890805426777323506003416731903160369684874963856306055094114) for the 4-slope Kakeya-type sum-difference constant C_3c = SD({0, 1, 2, infinity}; -1)
+    (teorth/optimizationproblems constant 3c), together with BddBelow and Nonempty for the
+    defining set of admissible exponents. Formalizes without Stirling's formula: exact
+    combinatorial definition (C3c.Defs), Stirling-free finite multinomial typicality bounds
+    (C3c.MultinomialTypicality), base-256 signed-digit injectivity and two-law product
+    type-class reduction (C3c.Base256Construction), 288-bit fixed-point 54-term Taylor
+    Horner certifier for Real.exp/Real.log backed by Mathlib's Real.exp_bound (C3c.ExpHorner),
+    and an 85+89 point exact rational two-law witness over denominator 10^110 verified
+    directly in the Lean kernel (C3c.WitnessCert, C3c.MainProof).
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "math.IT"
+  msc2020:
+    - "11B30"
+    - "05D99"
+    - "94A17"
+
+sources:
+  - title: >-
+      Certified 81-decimal-digit lower bound for the 4-slope Kakeya-type
+      sum-difference constant C_3c via a Stirling-free base-256 two-law
+      entropy witness in Lean 4.36.0
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    location: "Challenge.lean: c3c_kakeya_sum_difference_lower_bound"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original proof first presented in this formalization, establishing
+      C_3c >= 1674894211307116230216890805426777323506003416731903160369684874963856306055094114 / 10^81.
+  - title: "On the arithmetic Kakeya conjecture of Katz and Tao"
+    authors:
+      - "Ben Green"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.1007/s10958-018-2003-3"
+    type: "paper"
+    location: "Period. Math. Hungar. 78 (2019), no. 1, 135-151"
+    relationship: "background"
+    note: "Establishes the equivalence between sum-difference exponents SD(S; -1) and discrete Shannon entropy inequalities."
+    author_endorsement: "not-contacted"
+  - title: "Bounds on arithmetic projections, and applications to the Kakeya conjecture"
+    authors:
+      - "Nets Hawk Katz"
+      - "Terence Tao"
+    id: "doi:10.4310/mrl.1999.v6.n6.a3"
+    type: "paper"
+    location: "Math. Res. Lett. 6 (1999), no. 5-6, 625-630"
+    relationship: "background"
+    note: "Introduces the 4-slope sum-difference problem and proves C_3c <= 7/4."
+    author_endorsement: "not-contacted"
+  - title: "Two-law entropy certificate for C_3c"
+    authors:
+      - "Manvir Jaswal"
+    id: "doi:10.5281/zenodo.23289305"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/pull/221"
+    relationship: "background"
+    note: "Introduced the two-law base-55 entropy construction for C_3c."
+    author_endorsement: "not-contacted"
+  - title: "Two-Law 81x79 Base-256 Entropy Lower Bound for C_3c"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/kakeya-4slope-c3c/tree/de444f9e9fdf059fb6138c1b44a119578ce20d1c"
+    type: "other"
+    location: "https://github.com/theslyprofessor/kakeya-4slope-c3c"
+    relationship: "background"
+    note: "Prior 64-digit base-256 two-law bound (1.6748942113071162302168908054267773235060034167319031603696848749*), strictly surpassed here."
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 3c (4-slope Kakeya-type sum-difference constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3c.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3c.md"
+    relationship: "background"
+    note: "Canonical problem registry defining C_3c."
+
+status:
+  scope: >-
+    Formalization of the finite-support lower bound C_3c >=
+    1674894211307116230216890805426777323506003416731903160369684874963856306055094114 / 10^81
+    on Lean 4.36.0 + Mathlib v4.36.0, using only the three standard Lean axioms
+    (propext, Quot.sound, Classical.choice). The sorry_count of 0 excludes the
+    deliberate Comparator placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C3c.c3c_kakeya_sum_difference_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+review:
+  status: "unreviewed"
+  notes: "No independent referee report is included."
+
+automation:
+  methods:
+    - method: "agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: >-
+        Formalized Stirling-free finite multinomial typicality, base-256 signed-digit injectivity,
+        two-law product type-class reduction, 288-bit fixed-point 54-term Horner Real.exp_bound log
+        enclosure, and an 85+89 point exact rational two-law witness on Mathlib v4.36.0.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Formalizes the exact combinatorial definition from teorth/optimizationproblems constants/3c.md
+    directly in Challenge.lean using Mathlib Finset over R, without assuming any entropy-equivalence axiom.
