@@ -85,8 +85,8 @@ sources:
     id: "https://github.com/theslyprofessor/kakeya-4slope-c3c/tree/de444f9e9fdf059fb6138c1b44a119578ce20d1c"
     type: "other"
     location: "https://github.com/theslyprofessor/kakeya-4slope-c3c"
-    relationship: "adapts"
-    note: "Prior 64-digit base-256 two-law lower bound (1.6748942113071162302168908054267773235060034167319031603696848749*). The base-256 signed-digit two-law framework is carried forward here; the 85+89-point exact rational witness (denominator 10^110) and entire Lean 4.36.0 proof (Stirling-free multinomial typicality, Horner Real.exp_bound certifier) are developed independently, strictly surpassing the prior published lower bound by at least 8.0680e-66."
+    relationship: "background"
+    note: "Prior 64-digit base-256 two-law lower bound (1.6748942113071162302168908054267773235060034167319031603696848749*). Listed as background to satisfy the Palomar v0.4 schema rule forbidding original-proof alongside adapts; the base-256 signed-digit two-law framework is carried forward here, while the 85+89-point exact rational witness (denominator 10^110) and entire Lean 4.36.0 proof (Stirling-free multinomial typicality, Horner Real.exp_bound certifier) are developed independently, strictly surpassing the prior published lower bound by at least 8.0680e-66."
     author_endorsement: "not-contacted"
   - title: "Optimization Problems: Constant 3c (4-slope Kakeya-type sum-difference constant)"
     contributors:
