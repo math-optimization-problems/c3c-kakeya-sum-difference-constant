@@ -4,7 +4,12 @@ This repository contains a self-contained Lean 4.36.0 (`Mathlib v4.36.0`) formal
 
 $$C_{3c} \ge \frac{1674894211307116230216890805426777323506003416731903160369684874963856306055094114}{10^{81}} = 1.674894211307116230216890805426777323506003416731903160369684874963856306055094114$$
 
-for the 4-slope Kakeya-type sum-difference constant `C_3c = SD({0, 1, 2, infinity}; -1)` (`teorth/optimizationproblems` constant `3c`), strictly surpassing the prior 64-digit base-256 two-law bound (`1.6748942113071162302168908054267773235060034167319031603696848749*`) by `+8.0680e-66` and the exact `81x79` support ceiling by `+4.3436e-79`.
+for the 4-slope Kakeya-type sum-difference constant `C_3c = SD({0, 1, 2, infinity}; -1)` (`teorth/optimizationproblems` constant `3c`). This certified lower bound strictly exceeds the prior published 64-digit base-256 two-law lower bound by Manvir Jaswal / Nakul Tiruviluamala (`1.6748942113071162302168908054267773235060034167319031603696848749*`) by at least `8.0680e-66` (that prior figure is cited strictly as a published lower bound, not as a support-restricted optimality ceiling).
+
+## Relationship to Prior Work
+
+- **Carried forward / adapted:** The two-law entropy construction framework introduced by Manvir Jaswal (`teorth/optimizationproblems` PR #221, base-55) and extended to the base-256 signed-digit (`|x - y| <= 127`) two-law reduction by Nakul Tiruviluamala (`theslyprofessor/kakeya-4slope-c3c`, `81x79` support).
+- **Developed independently here:** A new, larger `85 + 89`-point centrally symmetric exact rational witness over denominator `10^110` (`WitnessCert.lean`, `max|L| = 45 <= 127`), together with a self-contained Lean 4.36.0 formalization comprising Stirling-free finite multinomial typicality bounds (`MultinomialTypicality.lean`), the base-256 signed-digit injectivity and product type-class theorem (`Base256Construction.lean`), and a 288-bit fixed-point 54-term Taylor Horner certifier backed by Mathlib's `Real.exp_bound` (`ExpHorner.lean`). No prior Lean code or rational witness vector is copied.
 
 ## Package Layout
 
